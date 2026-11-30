@@ -23,6 +23,7 @@
 // ───── 設定：要改的都在這裡 ─────
 var SHEET_NAME = '報名';
 var DEADLINE = new Date('2026-12-14T23:59:59+08:00');   // 過了這個時間就不收
+var CLOSED = true;   // 報名已撤銷：true 時不再收新報名（收款管理照常）
 var DEPTS = ['國企系', '車輛系', '財稅系', '土木系', '觀光系', '機械系', '能源系', '金資系', '資工系', '電子系', '其他系'];   // 排列順序也照這個
 var FEES = { '系會員': 150, '非系會員': 250 };            // 金額以這裡為準，不信任網頁傳來的數字
 var DIETS = ['葷食', '素食', '有忌口'];
@@ -134,7 +135,7 @@ function doPost(e) {
 
   if (d.action) return reply(admin(d));
   if (d.website) return reply({ ok: true, no: 100 + Math.floor(Math.random() * 200) });   // 機器人填了隱藏欄位：假裝成功，不寫入
-  if (new Date() > DEADLINE) return reply({ ok: false, error: 'closed' });
+  if (CLOSED || new Date() > DEADLINE) return reply({ ok: false, error: 'closed' });
 
   const dept = String(d.dept || '');
   const member = dept === '其他系' ? '非系會員' : String(d.member || '');   // 外系朋友一律非系會員
